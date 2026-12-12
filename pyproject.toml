@@ -1,0 +1,43 @@
+[project]
+name = "quackscrape"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "desman", email = "root@nassee.local" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "httpx>=0.29.0",
+    "httpx2>=2.18.1",
+    "selenium>=4.55.0",
+]
+
+[project.scripts]
+quackscrape = "quackscrape:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+    "pytest-html",
+    "pytest-asyncio>=1.4.0",
+    "ruff>=0.17.5",
+]
+
+[tool.pytest]
+junit_suite_name = "decorative-parts"
+addopts = [
+    "-rA",
+    "--cov-report=html:report/coverage_html",
+    "--cov=decorative_parts",
+    "--junit-xml=report/junit-report.xml",
+    "--html=report/report.html",
+    "--self-contained-html"
+]
+log_cli = true
+testpaths = ["tests"]
