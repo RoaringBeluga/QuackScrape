@@ -4,7 +4,11 @@ from quackscrape.page_scraper import PageScraper
 from quackscrape.search_scraper import SearchScraper
 from quackscrape.utils import Driver, search_parameters
 
-# TODO: Fix exports (set __all__ to correct values)
+__all__ = [
+    'PageScraper',
+    'SearchScraper',
+    'Driver',
+]
 
 def main() -> None:
     config = search_parameters()

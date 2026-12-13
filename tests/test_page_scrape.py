@@ -7,7 +7,7 @@ from quackscrape.search_scraper import SearchScraper
 from quackscrape.utils import Driver, search_parameters
 
 
-browsers = [
+test_data = [
     ('chrome', 'popobawa', 3),
     ('firefox', 'popobawa', 3),
     ('edge', 'popobawa', 3),
@@ -17,7 +17,7 @@ browsers = [
 ]
 
 # TODO: Extend the test suite with useful tests
-@pytest.mark.parametrize("browser,search_term,pages", browsers)
+@pytest.mark.parametrize("browser,search_term,pages", test_data)
 def test_search_scraper_local(browser: str, search_term:str, pages:int) -> None:
     """Ensure the scraping works by verifying the search term is present in the results"""
     session_name = 'test_session'
