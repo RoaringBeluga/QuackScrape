@@ -11,9 +11,9 @@ test_data = [
     ('chrome', 'popobawa', 3),
     ('firefox', 'popobawa', 3),
     ('edge', 'popobawa', 3),
-    ('chrome', 'popobawa', 1),
-    ('chrome', 'popobawa', 1),
-    ('chrome', 'popobawa', 1),
+    ('firefox', 'popobawa', 1),
+    ('edge', 'popobawa', 1),
+    ('edge', 'popobawa', 7),
 ]
 
 # TODO: Extend the test suite with useful tests
