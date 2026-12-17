@@ -7,8 +7,8 @@ from quackscrape.utils import Driver
 SESSION_NAME = "test_session"
 REMOTE_SELENIUM_URL = 'http://localhost'
 REMOTE_PORT = 4444
-ELEMENT_TIMEOUT = 20
-SCRAPER_WAIT_TIME = 40
+ELEMENT_TIMEOUT = 10
+SCRAPER_WAIT_TIME = 10
 
 
 SUPPORTED_BROWSERS = ['firefox', 'chrome', 'edge']
@@ -42,7 +42,7 @@ def scraper(driver: Driver):
         wait_time=SCRAPER_WAIT_TIME,
         url=TEST_URL,
     )
-    yield scraper
+    return scraper
 
 
 
@@ -51,7 +51,7 @@ def test_fail_on_zero_pages(scraper: SearchScraper) -> None:
     scraper.search(terms="This Shall Fail", pages=0)
 
 
-@pytest.mark.parametrize("search_term,pages", test_queries)
+@pytest.mark.parametrize(("search_term", "pages"), test_queries)
 def test_search_scraper_local(scraper: SearchScraper, search_term: str, pages: int) -> None:
     """Ensure the scraping works by verifying the search term is present in the results"""
     scraper.search(terms=search_term, pages=pages)
