@@ -46,7 +46,9 @@ class SearchPage(Page):
             logger.info(f"Appended: {record} results.")
         return results
 
-    def search(self, query_string: str, pages: int) -> list[dict[str, str]]:
+    def search(self, query_string: str, pages: int = 1) -> list[dict[str, str]]:
+        if pages < 1:
+            raise ValueError(f"Expected at least 1 page, got {pages} instead.")
         query_url = f"{self._url}?{urlencode({'q': query_string})}"
         logger.info(f"Query: {query_string}")
         results = []
