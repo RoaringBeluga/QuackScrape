@@ -14,11 +14,11 @@ class SearchScraper:
         self,
         driver: Driver,
         timeout: int = 10,
-        wait_timeout: int = 20,
+        wait_time: int = 20,
         url: str = _SEARCH_URL,
     ):
         self._page = SearchPage(driver=driver, timeout=timeout)
-        self._wait_timeout = wait_timeout
+        self._wait_time = wait_time
         self._results = []
 
     @property
@@ -33,5 +33,5 @@ class SearchScraper:
         query_string = terms if isinstance(terms, str) else " ".join(terms)
         results = self._page.search(query_string=query_string, pages=pages)
         logger.info(f"{len(results)} results scraped!")
-        time.sleep(self._wait_timeout)
         self._results.append(results)
+        time.sleep(self._wait_time)
