@@ -29,7 +29,7 @@ dev = [
 ]
 
 [tool.pytest]
-junit_suite_name = "decorative-parts"
+junit_suite_name = "dquackscrape"
 addopts = [
     "-rA",
     "--cov-report=html:report/coverage_html",

@@ -8,8 +8,11 @@ from .utils import Driver
 
 logger = logging.getLogger(__name__)
 
+
 class PageScraper:
-    def __init__(self, driver: Driver, page_list: list[dict[str, str]], timeout: int = 10) -> None:
+    def __init__(
+        self, driver: Driver, page_list: list[dict[str, str]], timeout: int = 10
+    ) -> None:
         self._driver: Driver = driver
         self._wait: WebDriverWait | None = None
         self._timeout = timeout
@@ -42,5 +45,5 @@ class PageScraper:
 
     def fetch_pages(self) -> None:
         for item in self._page_list:
-            page_text = self._fetch_page(item['url'])
+            page_text = self._fetch_page(item["url"])
             self._results.append(page_text)

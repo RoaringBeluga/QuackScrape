@@ -5,13 +5,13 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support.expected_conditions import visibility_of_element_located
 
-from quackscrape.utils import Driver
 from quackscrape.pages.page import Page
-from quackscrape.utils import jiggle
+from quackscrape.utils import Driver, jiggle
 
 _SEARCH_URL = "https://html.duckduckgo.com/html/"
 
 logger = logging.getLogger(__name__)
+
 
 class SearchPage(Page):
     def __init__(self, driver: Driver, url: str = _SEARCH_URL, timeout: int = 10):
@@ -30,9 +30,13 @@ class SearchPage(Page):
         element_list = self.driver.find_elements(By.CSS_SELECTOR, "div.web-result")
         results = []
         for element in element_list:
-            url = element.find_element(By.CSS_SELECTOR, "h2.result__title > a").get_attribute('href')
+            url = element.find_element(
+                By.CSS_SELECTOR, "h2.result__title > a"
+            ).get_attribute("href")
             title = element.find_element(By.CSS_SELECTOR, "h2.result__title > a").text
-            body = element.find_element(By.CSS_SELECTOR, "div.result__body > a.result__snippet").text
+            body = element.find_element(
+                By.CSS_SELECTOR, "div.result__body > a.result__snippet"
+            ).text
             record = {
                 "url": url,
                 "title": title,
@@ -43,7 +47,7 @@ class SearchPage(Page):
         return results
 
     def search(self, query_string: str, pages: int) -> list[dict[str, str]]:
-        query_url = f"{self._url}?{urlencode({"q": query_string})}"
+        query_url = f"{self._url}?{urlencode({'q': query_string})}"
         logger.info(f"Query: {query_string}")
         results = []
         self.open(query_url)
@@ -53,8 +57,10 @@ class SearchPage(Page):
         for i in range(pages):
             if i > 0:
                 self.click_on_element(By.XPATH, "//input[@value='Next']")
-            self.driver.execute_script("window.scrollTo(0, document.body.scrollHeight);")
-            logger.info(f"Page {i+1}")
+            self.driver.execute_script(
+                "window.scrollTo(0, document.body.scrollHeight);"
+            )
+            logger.info(f"Page {i + 1}")
             self.driver.implicitly_wait(jiggle(5))
             search_results = self.scrape_results_page()
             logger.info(f"Found: {len(search_results)} results.")
