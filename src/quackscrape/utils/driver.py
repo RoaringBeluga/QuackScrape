@@ -13,8 +13,9 @@ class Driver:
         timeout: int = 10,
         browser: str = "chrome",
         remote_url: str | None = None,
-        session_name: str = "scraper",
         remote_port: int = 4444,
+        subpath: str = '',
+        session_name: str = "scraper",
     ) -> None:
         self._driver = None
         self._wait = None
@@ -23,6 +24,7 @@ class Driver:
         self._session_name = session_name
         self._remote_url = remote_url
         self._remote_port = remote_port
+        self._sub_path = subpath
         self._initiator = (
             self._setup_remote_driver
             if remote_url is not None
@@ -88,7 +90,7 @@ class Driver:
         try:
             self._driver = webdriver.Remote(
                 options=options,
-                command_executor=f"{self._remote_url}:{self._remote_port}",
+                command_executor=f"{self._remote_url}:{self._remote_port}{self._sub_path}",
             )
             self._wait = WebDriverWait(self._driver, self._timeout)
             logger.info("Set up remote driver successfully.")
