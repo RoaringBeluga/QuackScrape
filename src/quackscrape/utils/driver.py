@@ -94,6 +94,7 @@ class Driver:
             )
             self._wait = WebDriverWait(self._driver, self._timeout)
             logger.info("Set up remote driver successfully.")
+            logger.info(f"{self._remote_url}:{self._remote_port}{self._sub_path}")
         except Exception:
             logger.error("Failed to setup remote driver")
             raise
