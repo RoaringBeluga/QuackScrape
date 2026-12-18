@@ -19,6 +19,10 @@ You can install `quackscrape` using `pip` or `uv`.
 ```bash
 uv pip install .
 ```
+or if installing from the package registry:
+```shell
+uv add quackscrape
+```
 
 ### Using `pip`
 
@@ -34,7 +38,7 @@ Once installed, you can use the `quackscrape` command.
 
 #### Basic Search
 
-To perform a basic search for "Chicken soup":
+To perform a demo search for "Chicken soup":
 
 ```bash
 quackscrape
@@ -103,6 +107,9 @@ for idx, content in enumerate(pages_content):
 # 4. Clean up
 driver.quit()
 ```
+
+## Caveats
+Chrome (Chromium, actually) does not work at the moment for some reason - may be due to some quirk in my local setup. Instead, the request returns `403 Forbidden`. The same error happens when trying to search via the HTML-only DuckDuckGo page as a normal user so it possibly is the quirk of local setup.
 
 ## Contributing
 
