@@ -6,7 +6,7 @@ from quackscrape.utils import Driver
 # Global settings
 SESSION_NAME = "test_session"
 REMOTE_SELENIUM_URL = 'http://localhost'
-SELENIUM_GRID_SUB_PATH = '/scraper-grid'
+SELENIUM_GRID_SUB_PATH = ''
 REMOTE_PORT = 4444
 ELEMENT_TIMEOUT = 10
 SCRAPER_WAIT_TIME = 10
@@ -25,7 +25,7 @@ test_queries = [
 # TODO: Extend the test suite with useful tests
 # TODO: Add command-line configuration for tests
 @pytest.fixture(scope="module", params=SUPPORTED_BROWSERS)
-def driver(request):
+def local_driver(request):
     driver = Driver(
         session_name=SESSION_NAME,
         browser=request.param,
@@ -51,9 +51,9 @@ def remote_driver(request):
     driver.quit()
 
 @pytest.fixture(scope="module")
-def scraper(driver: Driver):
+def local_scraper(local_driver: Driver):
     scraper = SearchScraper(
-        driver=driver,
+        driver=local_driver,
         timeout=ELEMENT_TIMEOUT,
         wait_time=SCRAPER_WAIT_TIME,
         url=TEST_URL,
@@ -65,24 +65,24 @@ def scraper(driver: Driver):
 def grid_scraper(remote_driver: Driver):
     """Run on Selenium Grid"""
     scraper = SearchScraper(
-        driver=driver,
+        driver=remote_driver,
         timeout=ELEMENT_TIMEOUT,
         wait_time=SCRAPER_WAIT_TIME,
         url=TEST_URL,
     )
     return scraper
 
-def test_fail_on_zero_pages(scraper: SearchScraper) -> None:
+def test_fail_on_zero_pages(local_scraper: SearchScraper) -> None:
     with pytest.raises(ValueError) as search_error:
-        scraper.search(terms="This Shall Fail", pages=0)
+        local_scraper.search(terms="This Shall Fail", pages=0)
     assert "Expected at least 1 page" in str(search_error.value)
 
 
 @pytest.mark.parametrize(("search_term", "pages"), test_queries)
-def test_search_scraper_local(scraper: SearchScraper, search_term: str, pages: int) -> None:
+def test_search_scraper_local(local_scraper: SearchScraper, search_term: str, pages: int) -> None:
     """Ensure the scraping works by verifying the search results are not empty. Runs locally."""
-    scraper.search(terms=search_term, pages=pages)
-    results = scraper.last_results
+    local_scraper.search(terms=search_term, pages=pages)
+    results = local_scraper.last_results
     search_term_found = False
 
     assert len(results) > 0, "No results returned"
@@ -98,10 +98,10 @@ def test_search_scraper_local(scraper: SearchScraper, search_term: str, pages: i
     assert search_term_found, "No correct results returned"
 
 @pytest.mark.parametrize(("search_term", "pages"), test_queries)
-def test_search_scraper_grid(scraper: SearchScraper, search_term: str, pages: int) -> None:
+def test_search_scraper_grid(grid_scraper, search_term: str, pages: int) -> None:
     """Ensure the scraping works by verifying the search results are not empty. Runs on Selenium Grid."""
-    scraper.search(terms=search_term, pages=pages)
-    results = scraper.last_results
+    grid_scraper.search(terms=search_term, pages=pages)
+    results = grid_scraper.last_results
     search_term_found = False
 
     assert len(results) > 0, "No results returned"
